@@ -1,0 +1,641 @@
+[gd_scene load_steps=27 format=3 uid="uid://c6hl80rar2si1"]
+
+[ext_resource type="Script" uid="uid://6tscfmijlhxt" path="res://level_borobudur.gd" id="1_gefo0"]
+[ext_resource type="Texture2D" uid="uid://ctoqybjrw0le2" path="res://assets/clock.png" id="2_yqbjw"]
+[ext_resource type="Texture2D" uid="uid://be5t452c73j4h" path="res://assets/love.png" id="3_ihqho"]
+[ext_resource type="Texture2D" uid="uid://yi5ibwir155v" path="res://assets/Borobudur1.webp" id="3_s0hdt"]
+[ext_resource type="Texture2D" uid="uid://hxn5eg2j0n1r" path="res://assets/coin.png" id="4_hd1au"]
+[ext_resource type="Script" uid="uid://hmkdkuj05wlh" path="res://PuzzlePiece.gd" id="4_hf2jm"]
+[ext_resource type="Texture2D" uid="uid://bd6lmrl0q0ov3" path="res://assets/right-arrow.png" id="7_ihqho"]
+[ext_resource type="AudioStream" uid="uid://cjf54ulnue1yc" path="res://assets/audio/mouse-click-290204.mp3" id="8_hd1au"]
+[ext_resource type="AudioStream" uid="uid://cnn7xseit6q1" path="res://assets/audio/gamelan_borobudur.mp3" id="9_x8g4f"]
+[ext_resource type="AudioStream" uid="uid://sdchc56us2gx" path="res://assets/audio/pop-puzzle.mp3" id="10_iqcv8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8g4f"]
+bg_color = Color(0, 0, 0, 0.6666667)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8g4f"]
+atlas = ExtResource("3_s0hdt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieluj"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxrhb"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s0hdt"]
+bg_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0hdt"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(0, 0, 533, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf2jm"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(533, 0, 533, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqbjw"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(1066, 0, 533, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxrhb"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(0, 312, 533, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihqho"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(533, 312, 533, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd1au"]
+atlas = ExtResource("3_s0hdt")
+region = Rect2(1066, 312, 533, 312)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqbjw"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05490196, 0.08627451, 0.14901961, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihqho"]
+bg_color = Color(0.05490196, 0.08627451, 0.14901961, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.53333336)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd1au"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1764706, 0.6117647, 0.85882354, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqcv8"]
+bg_color = Color(0.105882354, 0.43529412, 0.67058825, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6l6n"]
+bg_color = Color(0.3372549, 0.8, 0.9490196, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="LevelBorobudur" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gefo0")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.003921569, 0.12156863, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelHud" type="Panel" parent="HUD"]
+custom_minimum_size = Vector2(220, 120)
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x8g4f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelHud"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxWaktu" type="HBoxContainer" parent="HUD/PanelHud/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IconTimer" type="TextureRect" parent="HUD/PanelHud/VBoxContainer/HBoxWaktu"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("2_yqbjw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelTimer" type="Label" parent="HUD/PanelHud/VBoxContainer/HBoxWaktu"]
+layout_mode = 2
+text = "Waktu: 90"
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="HBoxNyawa" type="HBoxContainer" parent="HUD/PanelHud/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IconNyawa" type="TextureRect" parent="HUD/PanelHud/VBoxContainer/HBoxNyawa"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_ihqho")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNyawa" type="Label" parent="HUD/PanelHud/VBoxContainer/HBoxNyawa"]
+layout_mode = 2
+text = "Nyawa: 3"
+
+[node name="HBoxPoin" type="HBoxContainer" parent="HUD/PanelHud/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IconPoin" type="TextureRect" parent="HUD/PanelHud/VBoxContainer/HBoxPoin"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_hd1au")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPoin" type="Label" parent="HUD/PanelHud/VBoxContainer/HBoxPoin"]
+layout_mode = 2
+text = "Poin: 0
+"
+
+[node name="HBoxPreview" type="HBoxContainer" parent="HUD/PanelHud/VBoxContainer"]
+layout_mode = 2
+
+[node name="PuzzleArea" type="Control" parent="."]
+custom_minimum_size = Vector2(800, 312)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PreviewBorobudur" type="Sprite2D" parent="PuzzleArea"]
+modulate = Color(0.003921569, 0.003921569, 0.003921569, 0.003921569)
+self_modulate = Color(0.003921569, 0.003921569, 0.003921569, 0.003921569)
+position = Vector2(650, 80)
+scale = Vector2(0.18, 0.18)
+texture = SubResource("AtlasTexture_x8g4f")
+
+[node name="HighlightBorder" type="Panel" parent="PuzzleArea"]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ieluj")
+
+[node name="Board" type="Panel" parent="PuzzleArea"]
+custom_minimum_size = Vector2(820, 330)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uxrhb")
+
+[node name="Grid" type="GridContainer" parent="PuzzleArea/Board"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 816.0
+offset_bottom = 329.0
+columns = 3
+
+[node name="Slot1" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Slot2" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Slot3" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Slot4" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Slot5" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Slot6" type="Panel" parent="PuzzleArea/Board/Grid"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0hdt")
+
+[node name="Piece1" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_top = 320.0
+offset_right = 266.0
+offset_bottom = 476.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_s0hdt")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Piece2" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_left = 270.0
+offset_top = 320.0
+offset_right = 536.0
+offset_bottom = 476.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_hf2jm")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Piece3" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_left = 540.0
+offset_top = 320.0
+offset_right = 806.0
+offset_bottom = 476.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_yqbjw")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Piece4" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_top = 480.0
+offset_right = 266.0
+offset_bottom = 636.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_uxrhb")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Piece5" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_left = 270.0
+offset_top = 480.0
+offset_right = 536.0
+offset_bottom = 636.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_ihqho")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Piece6" type="TextureRect" parent="PuzzleArea"]
+custom_minimum_size = Vector2(266, 156)
+layout_mode = 0
+offset_left = 540.0
+offset_top = 480.0
+offset_right = 806.0
+offset_bottom = 636.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_hd1au")
+expand_mode = 1
+script = ExtResource("4_hf2jm")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="PopupSejarah" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="PopupSejarah"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="Panel" parent="PopupSejarah"]
+custom_minimum_size = Vector2(460, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqbjw")
+
+[node name="CenterContainer" type="CenterContainer" parent="PopupSejarah/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -220.5
+offset_right = 190.0
+offset_bottom = 220.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PopupSejarah/Panel/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelJudul" type="Label" parent="PopupSejarah/Panel/CenterContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "Candi Borobudur"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureBorobudur" type="TextureRect" parent="PopupSejarah/Panel/CenterContainer/VBox"]
+custom_minimum_size = Vector2(280, 100)
+layout_mode = 2
+texture = ExtResource("3_s0hdt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelIsi" type="Label" parent="PopupSejarah/Panel/CenterContainer/VBox"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 14
+text = "Candi Borobudur adalah candi Buddha terbesar di dunia yang dibangun pada abad ke-8 oleh Dinasti Syailendra. Candi ini memiliki 9 tingkat dan melambangkan perjalanan spiritual menuju pencerahan.
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonLanjut" type="Button" parent="PopupSejarah/Panel/CenterContainer/VBox"]
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Lanjutkan perjalanan"
+
+[node name="GameOverUI" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="GameOverUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="Panel" parent="GameOverUI"]
+custom_minimum_size = Vector2(420, 280)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ihqho")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/Panel"]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 220.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelJudul" type="Label" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.41960785, 0.41960785, 1)
+theme_override_font_sizes/font_size = 22
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelInfo" type="Label" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8666667, 0.8666667, 0.8666667, 1)
+theme_override_font_sizes/font_size = 14
+text = "Jangan Menyerah! Ayo Main Lagi!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonRetry" type="Button" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hd1au")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iqcv8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6l6n")
+text = "Main Lagi"
+
+[node name="ButtonMenu" type="Button" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hd1au")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iqcv8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6l6n")
+text = "Kembali ke Menu"
+
+[node name="TutorialUI" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ArrowHint" type="TextureRect" parent="TutorialUI"]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 400.0
+offset_top = 120.0
+offset_right = 464.0
+offset_bottom = 184.0
+mouse_filter = 2
+texture = ExtResource("7_ihqho")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Overlay" type="ColorRect" parent="TutorialUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47058824, 0.6392157, 1, 1)
+
+[node name="Panel" type="Panel" parent="TutorialUI"]
+custom_minimum_size = Vector2(420, 220)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialUI/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -138.0
+offset_right = 150.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelTutorial" type="Label" parent="TutorialUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(280, 100)
+layout_mode = 2
+text = "Tarik  potongan gambar  dan taruh  di papan puzzle yang sesuai.
+Selesaikan puzzle sebelum waktu habis."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonMengerti" type="Button" parent="TutorialUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Mengerti"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_hd1au")
+volume_db = 6.0
+
+[node name="MusicBorobudur" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_x8g4f")
+volume_db = -14.0
+
+[node name="PopSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_iqcv8")
+volume_db = -6.0
+
+[connection signal="pressed" from="PopupSejarah/Panel/CenterContainer/VBox/ButtonLanjut" to="." method="_on_button_lanjut_pressed"]
+[connection signal="pressed" from="GameOverUI/Panel/VBoxContainer/ButtonRetry" to="." method="_on_button_retry_pressed"]
+[connection signal="pressed" from="GameOverUI/Panel/VBoxContainer/ButtonMenu" to="." method="_on_button_menu_pressed"]
+[connection signal="pressed" from="TutorialUI/Panel/VBoxContainer/ButtonMengerti" to="." method="_on_button_mengerti_pressed"]

@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=3 uid="uid://cto01j1kv86a5"]
+
+[ext_resource type="Script" uid="uid://ivwpwtoooja7" path="res://end_screen.gd" id="1_my301"]
+[ext_resource type="AudioStream" uid="uid://8r2u2goan5s3" path="res://assets/audio/end.mp3" id="2_xu7hh"]
+[ext_resource type="AudioStream" uid="uid://cjf54ulnue1yc" path="res://assets/audio/mouse-click-290204.mp3" id="3_pmjk2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_my301"]
+bg_color = Color(0.12156863, 0.16078432, 0.21568628, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.50980395, 0.9647059, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abjgy"]
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu7hh"]
+bg_color = Color(0.23137255, 0.50980395, 0.9647059, 1)
+
+[node name="EndScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_my301")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+custom_minimum_size = Vector2(600, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_my301")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LabelJudul" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Yeayy!! Kamu Telah Berhasil Menjelajahi Nusantara Bersama Explornesia 🥳"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelSubJudul" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nantikan Keseruan Selanjutnya! See you 👋🏻"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelSkor" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Skor Akhir:"
+horizontal_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="CenterContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_abjgy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xu7hh")
+text = "Kembali ke Menu"
+autowrap_mode = 3
+
+[node name="MusicEnd" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_xu7hh")
+volume_db = -14.0
+autoplay = true
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_pmjk2")
+volume_db = 6.0
+
+[connection signal="pressed" from="CenterContainer/Panel/VBoxContainer/ButtonMenu" to="." method="_on_button_menu_pressed"]
